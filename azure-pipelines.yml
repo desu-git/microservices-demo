@@ -1,0 +1,16 @@
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  aws.rolecredential.maxduration: "3600"
+
+steps:
+- task: AWSCLI@1
+  displayName: "Test AWS OIDC Authentication"
+  inputs:
+    awsCredentials: "aws-oidc-connection"
+    regionName: "us-east-1"
+    awsCommand: "sts"
+    awsSubCommand: "get-caller-identity"
